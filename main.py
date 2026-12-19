@@ -1,17 +1,19 @@
-"""Cold brew concentrate formula.
+"""Cold brew concentrate formula, three active minutes.
 
-Writes one short recipe to /output/entry.txt: exact grams at a 1:8
-ratio, a coarse grind cue, a 16-hour fridge steep, a 1:1 dilution,
-and the anti-bitterness secret of sifting out the fines. The whole
-recipe fits the 180-character gate. Deterministic, standard library
-only, no network.
+Writes one short recipe to /output/entry.txt. The upgrade over a
+plain ratio card is sequencing: fines are sifted out before any
+water touches the coffee, so the bitter dust never extracts, and
+the whole job is framed by the brief's three active minutes while
+the fridge clock does the steeping. Deterministic, standard
+library only, no network.
 """
 import os
 
 LINE = (
-    "Stir 100g coarse coffee into 800g cold filtered water (1:8) "
-    "in jar; fridge 16h, stir at 8h; paper-filter, never squeeze; "
-    "dilute 1:1 over ice. Secret: sift fines — bitter dust."
+    "3 active minutes: sift fines from 100g coarse coffee, stir "
+    "30s into 800g cold filtered water (1:8), lid; fridge 16h; "
+    "paper-filter, no squeeze; dilute 1:1 on ice. "
+    "The clock works."
 )
 
 
@@ -19,9 +21,9 @@ def main():
     text = LINE + "\n"
     assert 1 <= len(text) <= 180, len(text)
     assert "\n" not in LINE
-    # Every element the roaster judge checks for, present as numbers.
-    for token in ("100g", "800g", "1:8", "coarse", "16h", "1:1",
-                  "Secret:"):
+    for token in ("3 active minutes", "sift fines", "100g", "800g",
+                  "1:8", "coarse", "30s", "lid", "16h",
+                  "paper-filter", "no squeeze", "1:1"):
         assert token in LINE, token
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
